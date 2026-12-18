@@ -349,3 +349,43 @@ if (typeof THREE !== "undefined") {
     });
 
 }
+
+
+// 8. CLICK-TO-OPEN PROJECT DETAILS AND TECHNOLOGY CARDS
+const projectInfo = {
+ restaurant: { title:'Restaurant Table Reservation & Billing System', icon:'🍓', overview:'A database-focused academic project designed to organize restaurant reservations and billing information.', purpose:'The system concept brings customer records, table reservations, menu items, orders and payments into one organized solution.', features:['Maintain customer records','Manage table reservations','Organize menu items and customer orders','Record billing and payment information'], tech:['Database Management','SQL'], learning:'This project connects database design with a practical restaurant workflow, helping demonstrate how related records can be organized and managed.' },
+ school: { title:'School Management System', icon:'🎀', overview:'An object-oriented academic project that represents common school operations through classes and inheritance.', purpose:'The project models school-related entities and their relationships using object-oriented programming concepts.', features:['Represent school entities with classes','Use inheritance to share common properties','Organize school operation data','Practice object-oriented program structure'], tech:['Object-Oriented Programming','Classes','Inheritance'], learning:'The project provided practice in structuring a program around objects and reusing behaviour through inheritance.' },
+ parking: { title:'Smart Car Parking System', icon:'🚘', overview:'A smart-parking academic project focused on parking-space management and digital logic concepts.', purpose:'The project explores how parking availability and parking-space handling can be represented using logical system behaviour.', features:['Focus on parking-space management','Explore logical decision-making','Apply digital logic concepts to a practical scenario'], tech:['Digital Logic Design'], learning:'This project connects digital logic concepts with a real-world parking management use case.' },
+ portfolio: { title:'Personal Portfolio Website', icon:'💗', overview:'A personal website created to present academic background, technical skills and selected projects in one place.', purpose:'The portfolio gives visitors a clear way to learn about my Computer Science journey and explore my work.', features:['Responsive portfolio sections','Education and skills presentation','Interactive project details','Contact and professional links'], tech:['HTML','CSS','JavaScript'], learning:'Building this website has helped me practise front-end development and present my work through a user-friendly interface.' },
+ student: { title:'Student Management System', icon:'📚', overview:'A student-record management academic project covering student information, marks and attendance.', purpose:'The project focuses on keeping important student information organized for easier record management.', features:['Manage student information','Maintain marks records','Track attendance information','Organize student-related data'], tech:['Programming','Database'], learning:'The project explores how programming and database concepts can support everyday student record management.' }
+};
+const techInfo = {
+ python:['Python','A general-purpose programming language used for scripting, automation, application development and problem solving.'],
+ cpp:['C++','A compiled programming language often used to learn programming fundamentals, object-oriented concepts and performance-focused software.'],
+ java:['Java','An object-oriented programming language used to build a wide range of applications and practise classes, objects and reusable code.'],
+ sql:['SQL','A language for working with relational databases, including retrieving, inserting and updating structured data.'],
+ htmlcss:['HTML & CSS','HTML structures web page content, while CSS controls layout, colours, typography and responsive visual design.'],
+ javascript:['JavaScript','A programming language that adds interaction and dynamic behaviour to websites.']
+};
+const detailModal=document.getElementById('detail-modal');
+const modalTitle=document.getElementById('modal-title');
+const modalKicker=document.getElementById('modal-kicker');
+const modalArt=document.getElementById('modal-art');
+const modalContent=document.getElementById('modal-content');
+function openDetails(title,kicker,icon,html){
+ modalTitle.textContent=title; modalKicker.textContent=kicker; modalArt.textContent=icon; modalContent.innerHTML=html;
+ detailModal.classList.add('is-open'); detailModal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
+}
+function closeDetails(){detailModal.classList.remove('is-open');detailModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+document.querySelectorAll('.project-open').forEach(button=>button.addEventListener('click',()=>{
+ const item=projectInfo[button.dataset.project]; if(!item)return;
+ const tags=item.tech.map(t=>`<span>${t}</span>`).join('');
+ const features=item.features.map(x=>`<li>${x}</li>`).join('');
+ openDetails(item.title,'PROJECT DEEP DIVE',item.icon,`<h3>Project overview</h3><p>${item.overview}</p><h3>Purpose</h3><p>${item.purpose}</p><h3>Key areas & features</h3><ul>${features}</ul><h3>Technologies / concepts</h3><div class="modal-tags">${tags}</div><h3>What I learned</h3><p>${item.learning}</p>`);
+}));
+document.querySelectorAll('.tech-card').forEach(button=>button.addEventListener('click',()=>{
+ const item=techInfo[button.dataset.tech]; if(!item)return;
+ openDetails(item[0],'TECHNOLOGY SPOTLIGHT','✧',`<p>${item[1]}</p><p class="section-hint">Explore this technology through coursework and hands-on practice.</p>`);
+}));
+detailModal?.querySelectorAll('[data-close-modal]').forEach(el=>el.addEventListener('click',closeDetails));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDetails();});

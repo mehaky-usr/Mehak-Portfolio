@@ -143,13 +143,14 @@
 
             <h2>Technical <span>Skills</span></h2>
 
-            <div class="skill-grid">
-                <div class="skill-card">Python</div>
-                <div class="skill-card">C++</div>
-                <div class="skill-card">Java</div>
-                <div class="skill-card">SQL</div>
-                <div class="skill-card">HTML & CSS</div>
-                <div class="skill-card">JavaScript</div>
+            <p class="section-hint">Tap a technology to discover what it is used for.</p>
+            <div class="skill-grid tech-grid">
+                <button class="skill-card tech-card" data-tech="python">🐍 <strong>Python</strong><span>Click to explore ↗</span></button>
+                <button class="skill-card tech-card" data-tech="cpp">✦ <strong>C++</strong><span>Click to explore ↗</span></button>
+                <button class="skill-card tech-card" data-tech="java">☕ <strong>Java</strong><span>Click to explore ↗</span></button>
+                <button class="skill-card tech-card" data-tech="sql">▤ <strong>SQL</strong><span>Click to explore ↗</span></button>
+                <button class="skill-card tech-card" data-tech="htmlcss">✧ <strong>HTML & CSS</strong><span>Click to explore ↗</span></button>
+                <button class="skill-card tech-card" data-tech="javascript">✳ <strong>JavaScript</strong><span>Click to explore ↗</span></button>
                 <div class="skill-card">Git & GitHub</div>
                 <div class="skill-card">Database Design</div>
                 <div class="skill-card">Object-Oriented Programming</div>
@@ -195,6 +196,7 @@
                         table reservations, menu items, orders and payments.
                     </p>
                     <small>Database Management · SQL</small>
+                    <button class="project-open" type="button" data-project="restaurant">Explore project <span>↗</span></button>
                 </article>
 
                 <article class="project-card">
@@ -205,6 +207,7 @@
                         and inheritance to represent school operations.
                     </p>
                     <small>Object-Oriented Programming</small>
+                    <button class="project-open" type="button" data-project="school">Explore project <span>↗</span></button>
                 </article>
 
                 <article class="project-card">
@@ -215,6 +218,7 @@
                         parking-space management and digital logic concepts.
                     </p>
                     <small>Digital Logic Design</small>
+                    <button class="project-open" type="button" data-project="parking">Explore project <span>↗</span></button>
                 </article>
 
                 <article class="project-card">
@@ -225,6 +229,7 @@
                         and JavaScript to showcase professional information.
                     </p>
                     <small>HTML · CSS · JavaScript</small>
+                    <button class="project-open" type="button" data-project="portfolio">Explore project <span>↗</span></button>
                 </article>
 
                 <article class="project-card">
@@ -235,6 +240,7 @@
                         covering student information, marks and attendance.
                     </p>
                     <small>Programming · Database</small>
+                    <button class="project-open" type="button" data-project="student">Explore project <span>↗</span></button>
                 </article>
 
             </div>
@@ -280,13 +286,13 @@
 
             <h2>Let's Create Something <span>Amazing.</span></h2>
 
-            <a href="mailto:mehakykhan10@gmail.com" class="btn primary">
-                Contact Me ↗
-            </a>
-
-            <p>Karachi, Pakistan</p>
-
-            <p>mehakykhan10@gmail.com</p>
+            <p class="contact-intro">Have a project idea, collaboration opportunity, or just want to say hello? I would love to hear from you.</p>
+            <div class="contact-actions">
+                <a href="mailto:mehakykhan10@gmail.com?subject=Hello%20Mehak" class="btn primary">✉ Email Me ↗</a>
+                <a href="https://github.com/mehaky-usr" class="btn secondary" target="_blank" rel="noopener">View GitHub ↗</a>
+            </div>
+            <a class="email-link" href="mailto:mehakykhan10@gmail.com">mehakykhan10@gmail.com</a>
+            <p>📍 Karachi, Pakistan</p>
 
             <p>
                 <a href="https://github.com/mehaky-usr" target="_blank">GitHub</a>
@@ -297,6 +303,17 @@
         </section>
 
     </main>
+
+    <div class="detail-modal" id="detail-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" type="button" aria-label="Close details" data-close-modal>×</button>
+            <p class="eyebrow" id="modal-kicker">PROJECT DETAILS</p>
+            <div class="modal-art" id="modal-art" aria-hidden="true">✧</div>
+            <h2 id="modal-title">Project title</h2>
+            <div id="modal-content"></div>
+        </section>
+    </div>
 
     <footer>
         <p>© 2026 Mehak Muhammad Aslam. All Rights Reserved.</p>
